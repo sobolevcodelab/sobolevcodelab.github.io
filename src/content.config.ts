@@ -12,7 +12,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     category: z.enum([
       "Проекты и код",
-      "Опыт и решения",
+      "Гайды и кейсы",
       "Инструменты",
       "Мысли и заметки",
     ]),
