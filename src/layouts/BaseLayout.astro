@@ -31,7 +31,7 @@ const {
   tags = [],
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://sobolevcode-lab.github.io");
+const site = Astro.site ?? new URL("https://sobolevcodelab.github.io");
 const canonicalURL = new URL(Astro.url.pathname, site);
 const ogImageURL = image ? new URL(image, site) : null;
 ---
