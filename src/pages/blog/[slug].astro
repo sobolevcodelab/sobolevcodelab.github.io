@@ -69,6 +69,7 @@ const formattedDate = new Intl.DateTimeFormat("ru-RU", {
 </BaseLayout>
 
 <script>
+  // Кнопка копирования для блоков кода
   document.querySelectorAll('pre').forEach((pre) => {
     if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
 
@@ -113,6 +114,62 @@ const formattedDate = new Intl.DateTimeFormat("ru-RU", {
 
     wrapper.appendChild(btn);
   });
+
+  // Лайтбокс (зум картинок по клику)
+  const articleImages = document.querySelectorAll<HTMLImageElement>('.article-content img');
+
+  if (articleImages.length > 0) {
+    const overlay = document.createElement('div');
+    overlay.className = 'lightbox-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Закрыть');
+    closeBtn.innerHTML = '&times;';
+
+    const zoomImg = document.createElement('img');
+    zoomImg.className = 'lightbox-img';
+    zoomImg.alt = '';
+
+    const caption = document.createElement('div');
+    caption.className = 'lightbox-caption';
+
+    overlay.append(closeBtn, zoomImg, caption);
+    document.body.appendChild(overlay);
+
+    const closeLightbox = () => {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    articleImages.forEach((img) => {
+      if (img.closest('a')) return;
+
+      img.addEventListener('click', () => {
+        zoomImg.src = img.currentSrc || img.src;
+        zoomImg.alt = img.alt || '';
+        caption.textContent = img.alt || '';
+        caption.style.display = img.alt ? 'block' : 'none';
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    overlay.addEventListener('click', closeLightbox);
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  }
 </script>
 
 <style>
@@ -256,11 +313,18 @@ const formattedDate = new Intl.DateTimeFormat("ru-RU", {
 
   .article-content :global(img) {
     display: block;
-    width: 100%;
-    max-width: 620px;
+    width: auto;
     height: auto;
+    max-width: min(100%, 620px);
+    max-height: 500px;
     margin: 26px auto;
     border-radius: 4px;
+    cursor: zoom-in;
+    transition: opacity 0.15s ease;
+  }
+
+  .article-content :global(img:hover) {
+    opacity: 0.92;
   }
 
   .article-content :global(blockquote) {
@@ -309,6 +373,76 @@ const formattedDate = new Intl.DateTimeFormat("ru-RU", {
 
   .article-nav a:hover {
     color: var(--clay);
+  }
+
+  :global(.lightbox-overlay) {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: rgba(15, 20, 18, 0.88);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    cursor: zoom-out;
+  }
+
+  :global(.lightbox-overlay.open) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :global(.lightbox-img) {
+    max-width: 94vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+    object-fit: contain;
+  }
+
+  :global(.lightbox-overlay.open .lightbox-img) {
+    transform: scale(1);
+  }
+
+  :global(.lightbox-caption) {
+    max-width: 80vw;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  :global(.lightbox-close) {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  :global(.lightbox-close:hover) {
+    background: rgba(255, 255, 255, 0.25);
   }
 
   @media (max-width: 650px) {
