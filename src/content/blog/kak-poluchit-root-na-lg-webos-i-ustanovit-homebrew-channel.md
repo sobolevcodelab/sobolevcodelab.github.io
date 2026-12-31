@@ -37,7 +37,7 @@ draft: false
 
 ## Способ 1. Пошаговый справочник Guides — How to root your TV
 
-Чтобы ознакомиться со всеми актуальными методами получения доступа, перейдите в справочник <a href="https://tv.slada.sk/guides/rooting-guide" target="_blank" rel="noopener noreferrer">How to root your TV</a>.
+Чтобы ознакомиться со всеми актуальными методами получения рута, перейдите на сайт проекта: https://tv.slada.sk/guides/rooting-guide
 
 ![Фото: slada](/images/2.png)
 
