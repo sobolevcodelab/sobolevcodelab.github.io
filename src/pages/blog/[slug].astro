@@ -68,6 +68,53 @@ const formattedDate = new Intl.DateTimeFormat("ru-RU", {
   </div>
 </BaseLayout>
 
+<script>
+  document.querySelectorAll('pre').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-code-btn';
+    btn.textContent = 'Копировать';
+
+    let timer: number | undefined;
+
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      const text = (code ? code.innerText : pre.innerText).trimEnd();
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      btn.textContent = 'Скопировано ✓';
+      btn.classList.add('copied');
+
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = 'Копировать';
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+
+    wrapper.appendChild(btn);
+  });
+</script>
+
 <style>
   .back {
     display: inline-block;
