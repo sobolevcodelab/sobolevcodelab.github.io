@@ -131,3 +131,13 @@ pre.astro-code code span[style*="8b949e" i] {
   color: #8b949e !important;
 }
 
+/* Картинки в статьях: без растягивания и ограничения для вертикальных скринов */
+body main.page .article-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 620px);
+  max-height: 500px;
+  margin: 26px auto;
+  border-radius: 4px;
+}
