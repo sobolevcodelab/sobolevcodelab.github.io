@@ -81,7 +81,7 @@ https://github.com/sconejera/LG-TV-Installer/releases
 
 1. Запустите Homebrew Channel и перейдите в его настройки (иконка шестеренки в правом верхнем углу).
 
-   ![Скриншот: настройки Homebrew Channel](/images/3.png)
+   <img src="/images/3.png" alt="Скриншот: настройки Homebrew Channel" width="50%">
 
 2. Убедитесь, что в строке статуса (**Root status**) указано **ok** — это подтверждает, что права получены успешно.
 3. Включите пункт **Block system updates**, чтобы телевизор гарантированно не скачал обновление прошивки в фоне.
